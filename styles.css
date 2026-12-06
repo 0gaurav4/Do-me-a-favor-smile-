@@ -105,6 +105,47 @@
     left: 0;
   }
 
+  .image-viewer[hidden] {
+    display: none;
+  }
+
+  .image-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 16px 16px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.94);
+    touch-action: pinch-zoom;
+  }
+
+  .image-viewer-photo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    touch-action: pinch-zoom;
+  }
+
+  .image-viewer-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #333;
+    color: #fff;
+    font: 32px/1 Arial, sans-serif;
+    cursor: pointer;
+  }
+
   a{
     -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;

@@ -81,6 +81,7 @@ if (bgMusicURL) {
 
 // setup events
 document.onpointerdown = function (e) {
+  if (e.target.closest && e.target.closest('#image-viewer')) return true;
   clearInterval(odrag.timer);
   e = e || window.event;
   var sX = e.clientX,
@@ -117,6 +118,35 @@ document.onpointerdown = function (e) {
 
   return false;
 };
+
+var imageViewer = document.getElementById('image-viewer');
+var enlargedImage = imageViewer.querySelector('.image-viewer-photo');
+
+odrag.addEventListener('click', function (e) {
+  var image = e.target.closest('img');
+  if (!image) return;
+
+  e.preventDefault();
+  enlargedImage.src = image.currentSrc || image.src;
+  enlargedImage.alt = image.alt || 'Enlarged photo';
+  imageViewer.hidden = false;
+  imageViewer.querySelector('.image-viewer-close').focus();
+});
+
+function closeImageViewer() {
+  imageViewer.hidden = true;
+  enlargedImage.removeAttribute('src');
+}
+
+imageViewer.addEventListener('click', function (e) {
+  if (e.target === imageViewer || e.target.closest('.image-viewer-close')) {
+    closeImageViewer();
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !imageViewer.hidden) closeImageViewer();
+});
 
 document.onmousewheel = function(e) {
   e = e || window.event;
